@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Study // Interactive AI Study Companion</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Ambient Floating Aurora Backgrounds -->
+    <div class="aurora-container">
+        <div class="aurora aurora-1"></div>
+        <div class="aurora aurora-2"></div>
+        <div class="aurora aurora-3"></div>
+    </div>
+
+    <!-- Application Wrapper -->
+    <div class="app-container">
+        
+        <!-- Header Panel -->
+        <header>
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+                <span>AURA STUDY</span>
+            </div>
+            
+            <!-- Navbar Tab Navigation -->
+            <nav>
+                <button class="nav-tab active" data-tab="dashboard">
+                    <i class="fas fa-columns"></i> Dashboard
+                </button>
+                <button class="nav-tab" data-tab="chat">
+                    <i class="fas fa-comments"></i> AI Tutor
+                </button>
+                <button class="nav-tab" data-tab="focus">
+                    <i class="fas fa-clock"></i> Focus Hub
+                </button>
+                <button class="nav-tab" data-tab="mindmap">
+                    <i class="fas fa-project-diagram"></i> Mind Map
+                </button>
+                <button class="nav-tab" data-tab="flashcards">
+                    <i class="fas fa-copy"></i> Flashcards
+                </button>
+                <button class="nav-tab" data-tab="notes">
+                    <i class="fas fa-pen-fancy"></i> Notes
+                </button>
+            </nav>
+
+            <div class="header-controls">
+                <button class="icon-btn" id="settings-btn" title="AI Settings">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Workspace Area -->
+        <main>
+
+            <!-- 1. DASHBOARD VIEW -->
+            <section class="content-view active" id="dashboard-view">
+                <div class="dashboard-grid">
+                    
+                    <div class="dashboard-left">
+                        <!-- Welcome Banner -->
+                        <div class="glass-panel welcome-card">
+                            <h1 id="dash-greeting">Good evening, Scholar!</h1>
+                            <p>Welcome back to Aura Study. Customize your ambient noise, chat with your Socratic guide, or generate flashcard decks to master your active subjects.</p>
+                        </div>
+                        
+                        <!-- Quick Stats Row -->
+                        <div class="stats-row">
+                            <div class="glass-panel stat-widget">
+                                <div class="stat-icon"><i class="fas fa-fire"></i></div>
+                                <div class="stat-info">
+                                    <h3>Study Streak</h3>
+                                    <p id="dash-streak">3 Days</p>
+                                </div>
+                            </div>
+                            <div class="glass-panel stat-widget">
+                                <div class="stat-icon"><i class="fas fa-hourglass-half"></i></div>
+                                <div class="stat-info">
+                                    <h3>Focus Minutes</h3>
+                                    <p id="dash-hours">1.5 hrs</p>
+                                </div>
+                            </div>
+                            <div class="glass-panel stat-widget">
+                                <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                                <div class="stat-info">
+                                    <h3>Tasks Done</h3>
+                                    <p id="dash-tasks">1/3</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mind Map Shortcut Banner -->
+                        <div class="glass-panel" style="background: linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, transparent 100%);">
+                            <h3 class="section-title"><i class="fas fa-lightbulb" style="color: var(--accent-cyan);"></i> Study Tip of the Day</h3>
+                            <p style="font-size: 0.9rem; line-height: 1.6; color: var(--text-secondary);">
+                                Use the **Mind Map** tab to paste standard text outlines. The interactive SVG generator instantly plots layout branches which you can drag, rearrange, and inspect to build mental models of tough topics.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-right">
+                        <!-- Task Planner Widget -->
+                        <div class="glass-panel task-widget">
+                            <h3 class="section-title"><i class="fas fa-list-check"></i> Study Agenda Planner</h3>
+                            
+                            <div class="task-input-container">
+                                <input type="text" class="input-primary" id="task-input" placeholder="Add study target...">
+                                <button class="btn-primary" id="add-task-btn"><i class="fas fa-plus"></i></button>
+                            </div>
+                            
+                            <div class="tasks-list" id="tasks-list">
+                                <!-- Dynamically loaded tasks -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </section>
+
+
+            <!-- 2. AI TUTOR CHAT VIEW -->
+            <section class="content-view" id="chat-view">
+                <div class="chat-container">
+                    
+                    <!-- Sidebar: Personas -->
+                    <div class="chat-sidebar">
+                        <div class="persona-card active" data-persona="socratic">
+                            <div class="persona-avatar">🧠</div>
+                            <div class="persona-info">
+                                <h4>Socratic Guide</h4>
+                                <p>Explains via probing questions</p>
+                            </div>
+                        </div>
+                        <div class="persona-card" data-persona="eli5">
+                            <div class="persona-avatar">🐣</div>
+                            <div class="persona-info">
+                                <h4>ELI5 Specialist</h4>
+                                <p>Simplifies using child analogies</p>
+                            </div>
+                        </div>
+                        <div class="persona-card" data-persona="cram">
+                            <div class="persona-avatar">🔥</div>
+                            <div class="persona-info">
+                                <h4>Exam Driller</h4>
+                                <p>Active recall exam prep drills</p>
+                            </div>
+                        </div>
+                        <div class="persona-card" data-persona="mapper">
+                            <div class="persona-avatar">🗺️</div>
+                            <div class="persona-info">
+                                <h4>Outline Mapper</h4>
+                                <p>Generates structured mindmap outlines</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Main Chat Panel -->
+                    <div class="glass-panel chat-main">
+                        <div class="chat-messages" id="chat-messages">
+                            <!-- Messages generated dynamically -->
+                        </div>
+                        
+                        <div class="chat-input-bar">
+                            <input type="text" id="chat-input" placeholder="Ask your study companion anything...">
+                            <button class="btn-primary" id="chat-send-btn">
+                                <span>Send</span>
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+
+            <!-- 3. FOCUS HUB (POMODORO & AUDIO) -->
+            <section class="content-view" id="focus-view">
+                <div class="focus-container">
+                    
+                    <!-- Pomodoro Ring -->
+                    <div class="glass-panel timer-card">
+                        <div class="timer-tabs">
+                            <button class="timer-tab active" data-mode="study">Study Sprint</button>
+                            <button class="timer-tab" data-mode="shortBreak">Short Break</button>
+                            <button class="timer-tab" data-mode="longBreak">Long Break</button>
+                        </div>
+                        
+                        <div class="timer-circle-wrap">
+                            <svg class="timer-svg" width="280" height="280">
+                                <defs>
+                                    <linearGradient id="timer-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="var(--primary-light)"/>
+                                        <stop offset="100%" stop-color="var(--accent-pink)"/>
+                                    </linearGradient>
+                                </defs>
+                                <circle class="timer-bg" cx="140" cy="140" r="130"></circle>
+                                <circle class="timer-progress" id="timer-ring" cx="140" cy="140" r="130" stroke-dasharray="816.8" stroke-dashoffset="0"></circle>
+                            </svg>
+                            <div class="timer-text-container">
+                                <div class="timer-time" id="timer-time">25:00</div>
+                                <div class="timer-label" id="timer-state-label">FOCUS</div>
+                            </div>
+                        </div>
+
+                        <div class="timer-controls">
+                            <button class="btn-timer start" id="timer-start">Start Session</button>
+                            <button class="btn-timer pause" id="timer-pause" style="display: none;">Pause</button>
+                            <button class="btn-timer reset" id="timer-reset">Reset</button>
+                        </div>
+                    </div>
+
+                    <!-- Ambient sound waves -->
+                    <div class="glass-panel sound-panel">
+                        <h3 class="section-title"><i class="fas fa-volume-up"></i> Ambient Study Synthesizer</h3>
+                        <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 1rem;">Mix and match procedurally synthesized study noises using the Web Audio API.</p>
+                        
+                        <div class="sound-grid">
+                            <div class="sound-card" data-sound="rain">
+                                <div class="sound-header">
+                                    <span class="sound-title">Summer Drizzle</span>
+                                    <i class="fas fa-cloud-showers-heavy"></i>
+                                </div>
+                                <div class="sound-volume">
+                                    <i class="fas fa-volume-down"></i>
+                                    <input type="range" class="volume-slider" min="0" max="1" step="0.05" value="0.5">
+                                </div>
+                            </div>
+
+                            <div class="sound-card" data-sound="binaural">
+                                <div class="sound-header">
+                                    <span class="sound-title">Binaural Beats (Alpha)</span>
+                                    <i class="fas fa-headphones"></i>
+                                </div>
+                                <div class="sound-volume">
+                                    <i class="fas fa-volume-down"></i>
+                                    <input type="range" class="volume-slider" min="0" max="1" step="0.05" value="0.4">
+                                </div>
+                            </div>
+
+                            <div class="sound-card" data-sound="brown">
+                                <div class="sound-header">
+                                    <span class="sound-title">Waterfall (Brown Noise)</span>
+                                    <i class="fas fa-water"></i>
+                                </div>
+                                <div class="sound-volume">
+                                    <i class="fas fa-volume-down"></i>
+                                    <input type="range" class="volume-slider" min="0" max="1" step="0.05" value="0.3">
+                                </div>
+                            </div>
+
+                            <div class="sound-card" data-sound="white">
+                                <div class="sound-header">
+                                    <span class="sound-title">Statics (White Noise)</span>
+                                    <i class="fas fa-wave-square"></i>
+                                </div>
+                                <div class="sound-volume">
+                                    <i class="fas fa-volume-down"></i>
+                                    <input type="range" class="volume-slider" min="0" max="1" step="0.05" value="0.2">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+
+            <!-- 4. CONCEPT MIND MAP VIEW -->
+            <section class="content-view" id="mindmap-view">
+                <div class="map-workspace">
+                    
+                    <!-- Left config -->
+                    <div class="glass-panel map-control-panel">
+                        <h3 class="section-title"><i class="fas fa-sitemap"></i> Outline Parser</h3>
+                        <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 0.5rem;">Input bullet points with double-space indentation to compile a canvas node structure.</p>
+                        
+                        <textarea id="mindmap-input" class="input-primary" style="flex: 1; resize: none; font-family: monospace; font-size: 0.85rem; line-height: 1.5;" placeholder="Subject Outline..."></textarea>
+                        
+                        <button id="generate-map-btn" class="btn-primary" onclick="app.mindmap.parseText(document.getElementById('mindmap-input').value); app.mindmap.render(); app.mindmap.resetView();">
+                            <i class="fas fa-project-diagram"></i> Compile Node Map
+                        </button>
+                        
+                        <div style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.4; padding: 0.5rem; background: rgba(255,255,255,0.01); border-radius: 8px;">
+                            💡 **Canvas Gestures**:<br>
+                            - **Scroll Wheel**: Zoom In / Zoom Out<br>
+                            - **Drag Canvas**: Move workspace<br>
+                            - **Drag Node**: Reposition concept<br>
+                            - **Double Click Node**: Collapse / Expand children
+                        </div>
+                    </div>
+
+                    <!-- Right interactive SVG -->
+                    <div class="map-svg-container">
+                        <svg id="mindmap-svg" class="map-canvas">
+                            <!-- Mindmap.js renders elements here -->
+                        </svg>
+                        <div class="map-floating-bar">
+                            <button class="map-floating-btn" onclick="app.mindmap.resetView()" title="Center Canvas"><i class="fas fa-expand"></i></button>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+
+            <!-- 5. FLASHCARDS ARENA -->
+            <section class="content-view" id="flashcards-view">
+                <div class="flashcards-container">
+                    
+                    <!-- Sidebar list of Decks -->
+                    <div class="chat-sidebar">
+                        <button class="btn-primary" id="add-deck-btn" style="width: 100%;">
+                            <i class="fas fa-plus"></i> New Flashcard Deck
+                        </button>
+                        
+                        <div class="deck-list" id="deck-list">
+                            <!-- Generated decks go here -->
+                        </div>
+
+                        <button class="btn-primary" id="ai-gen-cards-btn" style="width: 100%; margin-top: auto; background: linear-gradient(135deg, var(--accent-pink), var(--primary));">
+                            <i class="fas fa-magic"></i> AI Generate from Active Note
+                        </button>
+                    </div>
+
+                    <!-- Flashcard 3D Frame -->
+                    <div class="glass-panel flashcard-arena">
+                        <div class="card-wrapper" id="card-wrapper">
+                            <div class="card-inner">
+                                <div class="card-face card-front">
+                                    <div class="card-content" id="card-front-text">Select or create a flashcard deck to begin!</div>
+                                    <div class="card-hint">Click card to reveal answer</div>
+                                </div>
+                                <div class="card-face card-back">
+                                    <div class="card-content" id="card-back-text">The definition details appear on the back.</div>
+                                    <div class="card-hint">Click to flip back</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card action buttons -->
+                        <div class="card-actions">
+                            <button class="btn-card-action again" id="card-again">Review Again</button>
+                            <button class="btn-card-action easy" id="card-easy">Mark Mastered</button>
+                        </div>
+                        
+                        <div id="card-count-indicator" style="margin-top: 1.5rem; font-size: 0.85rem; font-weight: 700; color: var(--text-secondary);">0/0</div>
+                    </div>
+
+                </div>
+            </section>
+
+
+            <!-- 6. NOTES ORGANIZER -->
+            <section class="content-view" id="notes-view">
+                <div class="notes-container">
+                    
+                    <!-- Left List -->
+                    <div class="notes-list-panel">
+                        <button class="btn-primary" id="create-note-btn" style="width: 100%;">
+                            <i class="fas fa-plus"></i> Create New Note
+                        </button>
+                        <div class="deck-list" id="notes-list" style="overflow-y: auto; flex: 1;">
+                            <!-- Notes items list -->
+                        </div>
+                    </div>
+
+                    <!-- Center Editor -->
+                    <div class="glass-panel notes-editor-panel">
+                        <div class="notes-editor-header">
+                            <input type="text" id="note-title-input" value="Select a Note">
+                        </div>
+                        <div class="notes-editor-body">
+                            <textarea id="note-body-textarea" placeholder="Start typing study notes..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Right AI Toolbox -->
+                    <div class="notes-sidebar-panel">
+                        <div class="notes-tool-card">
+                            <h4>AI Study Assistant</h4>
+                            <p style="color: var(--text-secondary); font-size: 0.8rem; line-height: 1.4; margin-bottom: 1rem;">
+                                Select helper scripts to run educational summaries or explainers on your active note.
+                            </p>
+                            
+                            <button class="notes-tool-btn" id="note-ai-summarize">
+                                <i class="fas fa-list"></i> Summarize content
+                            </button>
+                            <button class="notes-tool-btn" id="note-ai-explain">
+                                <i class="fas fa-book-open"></i> Explain concepts
+                            </button>
+                            <button class="notes-tool-btn" id="note-ai-outline">
+                                <i class="fas fa-file-code"></i> Format into outline
+                            </button>
+                            
+                            <div id="notes-ai-status" style="margin-top: 1rem; font-size: 0.85rem; font-weight: 700; text-align: center;"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- SETTINGS MODAL -->
+    <div class="modal-overlay" id="settings-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Settings & API Config</h3>
+                <button class="modal-close" id="settings-close"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div>
+                    <label style="display: block; font-size: 0.85rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 0.5rem;">GOOGLE GEMINI API KEY</label>
+                    <input type="password" class="input-primary" id="api-key-input" style="width: 100%;" placeholder="AIxx...">
+                </div>
+                <div style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; background: rgba(255,255,255,0.02); padding: 0.8rem; border-radius: 8px; border: 1px solid var(--border-glass);">
+                    💡 **Connecting Live AI**:<br>
+                    1. Get a free API Key from Google AI Studio.<br>
+                    2. Paste it above to activate live conversation, notes explanation, and smart flashcard generation.<br>
+                    3. Leave it empty to run using the offline rule-based study engine.
+                </div>
+                <button class="btn-primary" id="save-settings-btn" style="width: 100%; justify-content: center; margin-top: 0.5rem;">
+                    <i class="fas fa-save"></i> Save Configurations
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Module Loading -->
+    <script src="sound.js"></script>
+    <script src="mindmap.js"></script>
+    <script src="ai.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
